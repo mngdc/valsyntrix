@@ -1,0 +1,205 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Montserrat", sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 20px;
+  color: white;
+  background-image: url("assets/city_hall.png");
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  text-align: center;
+}
+
+.logo {
+  width: 70px;
+  height: 70px;
+}
+
+.header-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 220px;
+  line-height: 1.2;
+}
+
+.header-text .small-text {
+  font-style: italic;
+}
+
+.header-text .title {
+  font-size: 40px;
+  font-weight: 700;
+}
+
+.header-text .subtitle {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.thank-you-container {
+  background: rgba(255, 255, 255, 0.93);
+  border-radius: 40px;
+  padding: 100px 60px;
+  max-width: 700px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  margin-top: 150px;
+}
+
+.thank-you-container h1 {
+  font-size: 4rem;
+  font-weight: 900;
+  margin-bottom: 20px;
+  background-image: linear-gradient(to right, #ff0000, #1100ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+.thank-you-container h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 40px;
+  background-image: linear-gradient(to right, #ff0000, #1100ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: 1.1px;
+}
+
+.btn {
+  background-color: #ee0202;
+  border: none;
+  color: white;
+  padding: 15px 40px;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 1rem;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn:hover {
+  background: linear-gradient(to bottom, #770000, #ee0202);
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 15px;
+  }
+
+  .header {
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+
+  .logo {
+    width: 50px;
+    height: 50px;
+  }
+
+  .header-text {
+    min-width: 180px;
+  }
+
+  .header-text .title {
+    font-size: 28px;
+  }
+
+  .header-text .subtitle {
+    font-size: 14px;
+  }
+
+  .thank-you-container {
+    padding: 70px 60px;
+    max-width: 700px;
+  }
+
+  .thank-you-container h1 {
+    font-size: 3rem;
+  }
+
+  .thank-you-container h2 {
+    font-size: 1.5rem;
+  }
+
+  .btn {
+    padding: 12px 30px;
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 490px) {
+  body {
+    padding: 10px;
+  }
+
+  .header {
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .logo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .header-text {
+    min-width: auto;
+  }
+
+  .header-text .title {
+    font-size: 24px;
+  }
+
+  .header-text .subtitle {
+    font-size: 12px;
+  }
+
+  .thank-you-container {
+    padding: 50px 60px;
+    max-width: 400px;
+  }
+
+  .thank-you-container h1 {
+    font-size: 1.5rem;
+  }
+
+  .thank-you-container h2 {
+    font-size: 1.2rem;
+  }
+
+  .btn {
+    padding: 10px 15px;
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,220 @@
+@font-face {
+    font-family: 'Montserrat';
+    src: url("assets/fonts/Montserrat-Regular.ttf") format("truetype"),
+        url("assets/fonts/Montserrat-Regular.ttf") format("truetype"),
+        url("assets/fonts/Montserrat-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url("assets/fonts/Montserrat-Medium.ttf") format("truetype"),
+        url("assets/fonts/Montserrat-Medium.ttf") format("truetype"),
+        url("assets/fonts/Montserrat-Medium.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url("assets/fonts/Montserrat-SemiBold.ttf") format("truetype"),
+        url("assets/fonts/Montserrat-SemiBold.ttf") format("truetype"),
+        url("assets/fonts/Montserrat-SemiBold.ttf") format("truetype");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Montserrat';
+    src: url("assets/fonts/Montserrat-Bold.ttf") format("truetype"),
+        url("assets/fonts/Montserrat-Bold.ttf") format("truetype"),
+        url("assets/fonts/Montserrat-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.background-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('assets/bg_login.png');
+    background-size: cover;
+    background-position: center;
+    background-blend-mode: multiply;
+    z-index: -2;
+}
+
+.login-container {
+    padding: 20px;
+    z-index: 10;
+}
+
+.login-card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px 50px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    width: 454px;
+    border: 1px solid rgba(173, 216, 230, 0.5);
+    box-sizing: border-box;
+    height: 586px;
+}
+
+.logo-area {
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo-and-text-wrapper {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.logo {
+    width: 55px;
+    height: auto;
+    margin-right: 10px;
+    margin-bottom: 0;
+}
+
+.gradient-text {
+    background-image: linear-gradient(to right, #cc0033 0%, #a30075 50%, #0000ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.system-name {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: 1px;
+    font-size: 40px;
+}
+
+.tagline {
+    font-style: bold;
+    font-weight: 700;
+    font-size: 11px;
+    margin: 0px 0px 0px 59px;
+}
+
+.city {
+    font-size: 13px;
+    font-weight: 400;
+    font-style: italic;
+    margin: 0 0 0px 50px;
+}
+
+.adminLogin,
+.emailLabel,
+.passwordLabel {
+    font-size: 24px;
+    font-weight: 700;
+    font-style: bold;
+    margin-bottom: 12px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    margin-top: -20px;
+    margin-bottom: 7px;
+}
+
+label {
+    text-align: left;
+    font-weight: 700;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+input[type="email"],
+input[type="password"] {
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.login-btn {
+    background-image: linear-gradient(to bottom, #770000, #EE0202);
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+    background-image: linear-gradient(to bottom, #76001e, #d01111);
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.4),
+        0 3px 6px rgba(255, 51, 102, 0.5) inset;
+    transform: translateY(-2px);
+}
+
+.forgot-password {
+    display: block;
+    margin-top: 15px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+.create-account-btn {
+    margin-top: 8px;
+    background-image: transparent;
+    border: 4px solid #d01111;
+    padding: 10px;
+    width: 100%;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 18px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1),
+        0 1px 3px rgba(255, 255, 255, 0.5) inset;
+    transition: all 0.3s ease;
+}
+
+.create-account-btn:hover {
+    background-image: linear-gradient(to bottom, #ffffff, #e0e0e0);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2),
+        0 2px 4px rgba(255, 255, 255, 0.7) inset;
+    transform: translateY(-1px);
+    color: #000;
+}

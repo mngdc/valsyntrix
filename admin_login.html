@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ValSyntrix - Admin Login</title>
+    <link rel="stylesheet" href="assets/phishing/adminlogin-styles.css">
+</head>
+
+<body>
+
+    <div class="reset-container">
+
+        <div class="header">
+            <img src="assets/VAL_LOGO.png" width="100" height="100" alt="Valenzuela Logo">
+
+            <div class="header-text">
+                <span class="small-text">CITY GOVERNMENT OF VALENZUELA</span>
+                <span class="title">ValSyntrix</span>
+                <span class="subtitle">HELP US TO SERVE YOU BETTER!</span>
+            </div>
+        </div>
+
+        <h2>ADMIN LOG IN</h2>
+
+        <p id="error-message" class="error-message"></p>
+
+        <form class="login-form" action="admin_login.php" method="POST">
+
+            <label for="email"><span class="red-text">Email:</span></label>
+            <input type="email" id="email" name="email" placeholder="Enter your email address" required
+                autocomplete="email">
+
+            <label for="password"><span class="red-text">Password:</span></label>
+            <input type="password" id="password" name="password" placeholder="Enter your password" required
+                autocomplete="off">
+
+            <button type="submit" class="btn">LOGIN</button>
+
+            <a href="admin-forgot.html" class="forgot-password">Forgot Password?</a>
+
+        </form>
+
+    </div>
+
+    <script>
+        fetch('get_login_error.php')
+            .then(res => res.text())
+            .then(msg => {
+                if (msg.trim() !== '') {
+                    document.getElementById('error-message').textContent = msg;
+                }
+            });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Login - ValSyntrix</title>
+  <link rel="stylesheet" href="adminlogin-styles.css" />
+</head>
+<body>
+ 
+
+  <div class="reset-container">
+     <div class="header">
+    <img src="assets/pictures/VAL_LOGO.png" width="100" height="100" alt="Valenzuela Logo" />
+
+    <div class="header-text">
+      <span class="small-text">CITY GOVERNMENT OF VALENZUELA</span>
+      <span class="title">ValSyntrix</span>
+      <span class="subtitle">HELP US TO SERVE YOU BETTER!</span>
+    </div>
+  </div>
+    <h2>ADMIN LOG IN</h2>
+
+    <form>
+      <label for="email"><span class="red-text">Email:</span></label>
+      <input 
+        type="email" 
+        id="email" 
+        name="email"
+        placeholder="Enter your email address" 
+        required 
+        autocomplete="email" 
+      />
+      <label for="email"><span class="red-text">Password:</span></label>
+      <input 
+          type="text" 
+          id="password" 
+          name="password"
+          placeholder="Enter your password" 
+          required 
+          autocomplete="off" 
+      />
+       <button type="submit" class="btn">LOGIN</button>
+       <button type="submit" class="btn-outline">SIGN UP</button>
+       <!-- Forgot Password Link -->
+       <a href="admin-forgot.html" class="forgot-password">Forgot Password?</a>
+    </form>
+  </div>
+</body>
+
+</html>

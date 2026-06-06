@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ValSyntrix Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+  <script src="assets/chart.js"></script>
+</head>
+
+<body>
+  <div class="dashboard-container">
+    <aside class="sidebar">
+      <div class="logo-section">
+        <img src="assets/valenzuela_logo.png" alt="Valenzuela Logo" class="city-logo" />
+      </div>
+
+      <nav class="nav-menu">
+        <a href="admin_management.php" class="nav-item">
+          <img src="assets/admin_icon.png" alt="Admin" class="nav-icon" />
+          <span class="nav-text">Admin <br />Management</span>
+        </a>
+        <a href="dashboard.html" class="nav-item active">
+          <img src="assets/dashboard_icon.png" alt="Dashboard" class="nav-icon" />
+          <span class="nav-text">Dashboard</span>
+        </a>
+        <a href="data_viewer.php" class="nav-item">
+          <img src="assets/viewer_icon.png" alt="Data Viewer" class="nav-icon" />
+          <span class="nav-text">Data Viewer</span>
+        </a>
+        <a href="survey_management.php" class="nav-item">
+          <img src="assets/survey_icon.png" alt="Survey Management" class="nav-icon" />
+          <span class="nav-text">Survey Management</span>
+        </a>
+        <a href="#" id="logoutTrigger" class="nav-item">
+          <img src="assets/logout_icon.png" alt="Logout" class="nav-icon" />
+          <span class="nav-text">Logout</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bg-overlay"></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-header">
+        <h2 class="dashboardh2">Dashboard</h2>
+        <div class="welcome-box">Welcome, Admin!</div>
+      </header>
+
+      <div class="card-grid">
+        <div class="card large-card" style="display: flex; flex-direction: column">
+          <div style="flex-grow: 1; height: 100%">
+            <canvas id="monthlySubmissionsChart"></canvas>
+
+            <p id="chartError" style="text-align: center; color: #cc0033; display: none">
+              Could not load chart data.
+            </p>
+          </div>
+        </div>
+
+        <div class="card small-card user-card">
+          <div id="totalUsersCount" style="
+                font-size: 48px;
+                font-weight: 700;
+                color: #007bff;
+                text-align: center;
+                margin-top: 30px;
+              ">
+            Loading...
+          </div>
+          <p style="text-align: center; color: #555; font-size: 16px">
+            Total Survey Submissions
+          </p>
+          <p class="card-title">Users</p>
+        </div>
+
+        <div class="card large-card analytics-card">
+          <p class="card-title analytics">Analytics</p>
+
+          <div class="scrollable-analytics-content">
+
+            <h3 style="margin-top: 10px; font-weight: 700; display: flex; justify-content: center;">
+              Citizen Charter (CC) Questions
+            </h3>
+            <div id="ccCharts" class="analytics-graph-row" style="flex-wrap: wrap"></div>
+
+            <h3 style="margin-top: 25px; font-weight: 700; display: flex; justify-content: center;">
+              Service Quality Dimension (SQD) Questions
+            </h3>
+            <div id="sqdCharts" class="analytics-graph-row" style="flex-wrap: wrap"></div>
+
+          </div>
+        </div>
+
+        <div class="card large-card reports-card" style="min-height: 400px;">
+          <p class="card-title red-text">Reports</p>
+          <ul style="list-style: none; padding: 0">
+            <li class="report-link-item">
+              <a href="export_dashboard.php?format=suggestions_report" class="report-link">Download Suggestions Report
+                (Excel/CSV)</a>
+            </li>
+            <li class="report-link-item">
+              <a href="export_dashboard.php?format=suggestions_report_pdf" class="report-link">Download Suggestions
+                Report (PDF)</a>
+            </li>
+            <li class="report-link-item">
+              <a href="export_dashboard.php?format=excel" class="report-link">Download Raw Data (Excel/CSV)</a>
+            </li>
+            <li class="report-link-item">
+              <a href="export_dashboard.php?format=pdf" class="report-link">Download Raw Data (PDF)</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="export-area">
+        <p>Export in</p>
+        <button class="export-btn excel" id="exportExcelBtn">EXCEL</button>
+        <button class="export-btn pdf" id="exportPdfBtn">PDF</button>
+        <button class="export-btn arta" id="exportArtaBtn">ARTA</button>
+      </div>
+    </main>
+  </div>
+  <div id="logoutModal" class="modal-logout-overlay">
+    <div class="modal-logout-content">
+      <h3>Confirm Logout</h3>
+      <p>Are you sure you want to log out?</p>
+      <div class="modal-logout-actions">
+        <button type="button" id="cancelLogout">CANCEL</button>
+        <button type="button" id="confirmLogout">LOGOUT</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function renderChart(labels, dataPoints) {
+      const ctx = document
+        .getElementById("monthlySubmissionsChart")
+        .getContext("2d");
+
+      if (window.myChart) {
+        window.myChart.destroy();
+      }
+
+      const data = {
+        labels: labels,
+        datasets: [
+          {
+            label: "Submissions",
+            data: dataPoints,
+            borderColor: "#cc0033", 
+            backgroundColor: "rgba(204, 0, 51, 0.1)", 
+            borderWidth: 2,
+            pointBackgroundColor: "#cc0033",
+            tension: 0.4, 
+            fill: true,
+          },
+        ],
+      };
+
+      const config = {
+        type: "bar",
+        data: data,
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          plugins: {
+            legend: { display: false },
+            title: { display: false },
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: "#777" },
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: "#f0f0f0" },
+              ticks: {
+                color: "#777",
+                precision: 0, 
+              },
+            },
+          },
+        },
+      };
+
+      window.myChart = new Chart(ctx, config);
+    }
+
+    function updateKPIs(kpiData) {
+      const totalUsersEl = document.getElementById("totalUsersCount");
+      if (totalUsersEl) {
+        totalUsersEl.textContent = kpiData.totalUsers.toLocaleString();
+      }
+
+      const completenessEl = document.getElementById("completenessScore");
+      if (completenessEl) {
+        completenessEl.textContent = `${kpiData.completeness}%`;
+      }
+
+      const integrityEl = document.getElementById("integrityScore");
+      if (integrityEl) {
+        integrityEl.textContent = `${kpiData.integrityScore.toFixed(1)}/10`;
+      }
+
+      const alertsEl = document.getElementById("openAlertsCount");
+      if (alertsEl) {
+        alertsEl.textContent = kpiData.openAlerts.toLocaleString();
+      }
+    }
+
+    async function fetchDashboardData() {
+      try {
+        const response = await fetch("api_dashboard.php");
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const data = await response.json();
+
+        if (data.chart && data.chart.labels.length > 0) {
+          renderChart(data.chart.labels, data.chart.submissions);
+        } else {
+          document.getElementById("chartError").textContent =
+            "No submission data available to display chart.";
+          document.getElementById("chartError").style.display = "block";
+        }
+
+        if (data.kpi) {
+          updateKPIs(data.kpi);
+        }
+
+        if (data.analytics) {
+          renderAnalytics(data.analytics);
+        }
+      } catch (error) {
+        console.error("Error fetching dashboard data:", error);
+        document.getElementById("chartError").textContent =
+          "Failed to load dashboard data.";
+        document.getElementById("chartError").style.display = "block";
+        updateKPIs({
+          totalUsers: "N/A",
+          completeness: "N/A",
+          integrityScore: "N/A",
+          openAlerts: "N/A",
+        });
+      }
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+      const excelBtn = document.getElementById("exportExcelBtn");
+      const pdfBtn = document.getElementById("exportPdfBtn");
+      const artaBtn = document.getElementById("exportArtaBtn");
+
+      if (excelBtn) {
+        excelBtn.addEventListener("click", () => {
+          window.location.href = "export_all_dashboard.php?format=excel";
+        });
+      }
+
+      if (pdfBtn) {
+        pdfBtn.addEventListener("click", () => {
+          window.location.href = "export_all_dashboard.php?format=pdf";
+        });
+      }
+
+      if (artaBtn) {
+        artaBtn.addEventListener("click", () => {
+          window.location.href = "export_all_dashboard.php?format=arta";
+        });
+      }
+    });
+
+    window.onload = function () {
+      fetchDashboardData();
+    };
+    const logoutTrigger = document.getElementById("logoutTrigger");
+    const logoutModal = document.getElementById("logoutModal");
+    const confirmLogout = document.getElementById("confirmLogout");
+    const cancelLogout = document.getElementById("cancelLogout");
+
+    logoutTrigger.addEventListener("click", (e) => {
+      e.preventDefault(); 
+      logoutModal.style.display = "flex";
+    });
+
+    cancelLogout.addEventListener("click", () => {
+      logoutModal.style.display = "none";
+    });
+
+    confirmLogout.addEventListener("click", () => {
+      window.location.href = "logout.php";
+    });
+
+    window.addEventListener("click", (e) => {
+      if (e.target === logoutModal) {
+        logoutModal.style.display = "none";
+      }
+    });
+
+    const SQD_LABELS = [
+      "Strongly Disagree",
+      "Disagree",
+      "Neutral",
+      "Agree",
+      "Strongly Agree",
+    ];
+
+    function parseOptions(optionsString) {
+      if (!optionsString) return [];
+      return optionsString.split(",").map(label => label.trim());
+    }
+
+
+    function createPieChart(parentId, title, labels, counts) {
+      const wrapper = document.createElement("div");
+      wrapper.className = "graph-box";
+
+      const titleEl = document.createElement("p");
+      titleEl.textContent = title;
+      wrapper.appendChild(titleEl);
+
+      const canvas = document.createElement("canvas");
+      const canvasId = title.replace(/\s+/g, "_") + "_" + Math.random().toString(36).substring(2, 9);
+      canvas.id = canvasId;
+      wrapper.appendChild(canvas);
+
+
+      document.getElementById(parentId).appendChild(wrapper);
+
+      const COLORS = [
+        "#00509D",
+        "#007ED1",
+        "#EE0202",
+        "#770000",
+        "#FFC300",
+        "#3CB371", 
+        "#FFA07A"
+      ];
+
+      const chartLabels = labels.map((l, i) => `${l}: ${counts[i] || 0}`);
+
+      const newChart = new Chart(canvas.getContext("2d"), {
+        type: "pie",
+        data: {
+          labels: chartLabels,
+          datasets: [
+            {
+              data: counts,
+              backgroundColor: COLORS.slice(0, labels.length), 
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          plugins: {
+            legend: { position: "bottom" },
+          },
+          onClick: (e, elements) => {
+              if (elements.length > 0) {
+                  const firstElement = elements[0];
+                  const dataIndex = firstElement.index;
+                  const label = chartLabels[dataIndex];
+                  
+                  alert(`You clicked on: ${label.split(':')[0].trim()}. This is where you could trigger a detailed data view or filter other reports.`);
+              }
+          }
+        },
+      });
+      
+      window[canvasId] = { chart: newChart };
+    }
+
+    function renderAnalytics(analytics) {
+      document.getElementById("ccCharts").innerHTML = "";
+      document.getElementById("sqdCharts").innerHTML = "";
+
+      Object.keys(analytics.CC).forEach((id) => {
+        const q = analytics.CC[id];
+        const ccLabels = parseOptions(q.options);
+        createPieChart("ccCharts", q.question, ccLabels, q.counts);
+      });
+
+      Object.keys(analytics.SQD).forEach((id) => {
+        const q = analytics.SQD[id];
+        createPieChart("sqdCharts", q.question, SQD_LABELS, q.counts);
+      });
+    }
+  </script>
+</body>
+
+</html>

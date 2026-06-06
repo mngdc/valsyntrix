@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reset Password - ValSyntrix</title>
+    <link rel="stylesheet" href="adminforgot-styles.css" />
+  </head>
+  <body>
+    <div class="reset-container">
+      <div class="header">
+        <img
+          src="assets/VAL_LOGO.png"
+          width="100"
+          height="100"
+          alt="Valenzuela Logo"
+        />
+
+        <div class="header-text">
+          <span class="small-text">CITY GOVERNMENT OF VALENZUELA</span>
+          <span class="title">ValSyntrix</span>
+          <span class="subtitle">HELP US TO SERVE YOU BETTER!</span>
+        </div>
+      </div>
+      <h2>RESET PASSWORD</h2>
+
+      <form method="POST" action="reset_request.php">
+        <label for="email"><span class="red-text">Email:</span></label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Enter your email address"
+          required
+          autocomplete="email"
+        />
+        <button type="submit" class="btn">SEND</button>
+      </form>
+    </div>
+  </body>
+</html>

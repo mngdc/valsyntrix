@@ -1,0 +1,403 @@
+@font-face {
+  font-family: 'Montserrat';
+  src: url('assets/fonts/Montserrat-Regular.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Montserrat';
+  src: url('assets/fonts/Montserrat-LightItalic.ttf') format('truetype');
+  font-weight: 200;
+  font-style: italic;
+}
+@font-face {
+  font-family: 'Montserrat';
+  src: url('assets/fonts/Montserrat-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Montserrat';
+  src: url('assets/fonts/Montserrat-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-image: 
+    url('assets/city_hall.png');
+    background-repeat: no-repeat;    
+    background-size: cover;          
+    background-position: center;   
+    color: #333;
+    padding: 20px;
+}
+.container {
+    max-width: 1200px;
+    background-color: rgb(247, 246, 252);
+    border-radius: 20px;
+    padding: 24px 48px 48px 48px;
+    margin: 0 auto;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 12px;
+    padding-left: 0;
+    color: white;
+    justify-content: center;  
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+header img {
+    width: 100px;
+    height: auto;
+}
+.header-text {
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+}
+.government-text {
+  font-style: italic;
+}
+h1 {
+  font-size: 40px;
+}
+.tagline {
+  font-weight: 700;
+}
+
+.instructions  {
+    max-width: 1200px;
+    margin: 50px auto 20px auto; 
+    color: white;
+    font-size: 25px;
+    font-weight: 500;
+    line-height: 1.5;        
+    text-align: justify;       
+    user-select: none;
+}
+.instructions b {
+    font-weight: 700;
+}
+.question-section {
+    border-radius: 20px;
+    padding: 26px 30px 30px 30px;
+    margin-bottom: 30px;
+    position: relative;
+}
+.question-section.error {
+    border: 3px solid #ff0000;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+}
+.cc-badge {
+    align-items: flex-start;      
+    position: absolute;
+    left: -120px; 
+    padding: 9px 45px 0px 45px;  
+    padding-bottom: 10px;           
+    top: 20px;
+    background:linear-gradient(to right, #0A073D, #007ED1);
+    color: white;
+    font-weight: 700;
+    font-size: 30px;  
+    border-top-right-radius: 40px;
+    border-bottom-right-radius: 40px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    box-shadow: 0 3px 18px rgba(50, 75, 220, 0.5);
+    user-select: none;
+    white-space: nowrap;
+    box-sizing: content-box;         
+}
+.question-section h2 {
+    font-weight: 700;
+    font-size: 33px;
+    margin-left: 50px;
+    margin-bottom: 16px;
+    background-image: linear-gradient(to right, #FF0000, #1100FF);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.highlight-blue {
+    color: #3e108c; 
+}
+.highlight-red {
+    color: #b50404;
+}
+.question-cc2 {
+    color: #b50404;
+}
+.options {
+    list-style: none;
+    padding-left: 50px;
+}
+.options li {
+    margin-bottom: 8px;
+    font-size: 25px;
+    background-image: linear-gradient(to right, #FF0000 0%, #1100FF 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.question-section:nth-child(3) .options li,
+.question-section:nth-child(4) .options li {
+    background-image: linear-gradient(to right, #FF0000 0%, #1100FF 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: white;
+    position: relative;
+    margin-right: 12px;
+    vertical-align: middle;
+    cursor: pointer;
+    box-shadow: inset 0 3px 4px rgba(109, 167, 223, 1),
+               inset 0px 0 1px rgba(132, 171, 208, 1),
+               inset -0px 0 1px rgba(132, 171, 208, 1)
+}
+input[type="radio"]:checked::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 12px;
+    background: #333;
+    border-radius: 2px;
+}
+
+.progress-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0px 0 20px 0;
+}
+
+.progress-container h2{
+    font-size: 24px;
+    font-weight: 700;
+    color: #BD0404;
+    width: 90%;
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.progress-bar {
+    width: 90%; 
+    height: 30px;
+    position: relative;
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden; 
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3) inset;
+    margin-bottom: 0px;
+}
+
+.progress {
+    height: 100%;
+    background: linear-gradient(to right, #BD0404, #0A073D); 
+    transition: width 0.4s ease-in-out;
+    border-radius: 10px 0 0 10px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 50px;
+    margin-top: 10px;
+}
+.back, .next {
+    cursor: pointer;
+    padding: 12px 28px;
+    font-weight: 700;
+    font-size: 14px;
+    border-radius: 20px;
+    border: none;
+    box-shadow: 0 3px 15px rgb(130 11 11 / 30%);
+    transition: background-color 0.3s ease;
+}
+.back {
+    background-color: #EE0202;
+    border: none;
+    color: white;
+}
+.back:hover {
+   background: linear-gradient(to bottom, #770000, #EE0202);
+}
+.next {
+    background-color: #EE0202;
+    border: none;
+    color: white;
+}
+.next:hover {
+    background: linear-gradient(to bottom, #770000, #EE0202);
+}
+
+@media (max-width: 1200px) and (min-width: 1024px) {
+  .instructions{
+    width: 90%;
+  }
+  .container {
+    width: 90%;
+    padding: 20px 30px 40px 30px;
+  }
+  .question-section h2 {
+    font-size: 24px;
+    margin-left: 40px;
+  }
+  .options {
+    padding-left: 40px;
+  }
+  .options li {
+    font-size: 20px;
+  }
+  .cc-badge {
+    left: -70px;
+    font-size: 30px;
+    padding: 7px 32px 0px 32px;
+  }
+  .buttons {
+    padding: 0 30px;
+  }
+}
+
+@media (max-width: 1024px){
+  .instructions{
+    width: 90%;
+  }
+  .container {
+    width: 90%;
+    padding: 20px 30px 40px 30px;
+  }
+  .question-section h2 {
+    font-size: 24px;
+    margin-left: 40px;
+  }
+  .options {
+    padding-left: 40px;
+  }
+  .options li {
+    font-size: 20px;
+  }
+  .cc-badge {
+    left: -70px;
+    font-size: 30px;
+    padding: 7px 32px 0px 32px;
+  }
+  .buttons {
+    padding: 0 30px;
+  }
+}
+
+@media (max-width: 800px) {
+  header {
+    gap: 20px;
+  }
+  .header-text h1 {
+    font-size: 32px;
+  }
+  .instructions{
+    font-size: 23px;
+  }
+  .container {
+    padding: 18px 26px 36px 26px;
+  }
+  .question-section {
+    padding: 22px 26px 26px 26px;
+  }
+  .question-section h2 {
+    font-size: 18px;
+    margin-left: 36px;
+  }
+  .options {
+    padding-left: 36px;
+  }
+  .options li {
+    font-size: 15px;
+  }
+  .cc-badge {
+    left: -60px;
+    font-size: 24px;
+  }
+  .buttons {
+    padding: 0 26px;
+  }
+  .back, .next {
+    padding: 10px 24px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 15px;
+  }
+  .cc-badge {
+    padding: 2px 32px 0px 32px;
+  }
+  header {
+    margin-bottom: -25px;
+  }
+  header img {
+    width: 80px;
+  }
+  .header-text h1 {
+    font-size: 28px;
+  }
+  .instructions  {
+    font-size: 12px !important;
+  }
+  .header-text h6, .header-text p {
+    font-size: 11px;
+  }
+  .instructions {
+    font-size: 16px;
+  }
+  .container {
+    padding: 14px 20px 28px 20px;
+  }
+  .question-section h2 {
+    font-size: 14px;
+    margin-left: 28px;
+  }
+  .question-section {
+    margin: 0 auto;
+  }
+  .options {
+    padding-left: 28px;
+  }
+  .options li {
+    font-size: 11px;
+  }
+  .cc-badge {
+    font-size: 17px;
+    padding: 7px 32px 0px 32px;
+  }
+  .progress-container h2 {
+    font-size: 16px;
+    display:flex;
+    justify-content: center;
+  }
+  .progress-bar {
+    height: 20px;
+  }
+}
